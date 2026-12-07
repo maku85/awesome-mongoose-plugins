@@ -18,6 +18,8 @@ A plugin that no longer meets these criteria will be removed.
 
 Some plugins are finished: they do one small thing and need no new releases. Such a plugin can be kept without a release in the last 3 years if a maintainer of this list has verified that it works with the current Mongoose major version. The exception is recorded in [`scripts/stable.json`](scripts/stable.json) together with the Mongoose major it was verified with. It expires when a new Mongoose major is released, and the plugin must then be verified again or removed.
 
+Every exception needs a smoke test in [`scripts/smoke/`](scripts/smoke/): a short script, named after the npm package (`__` instead of `/` for scoped packages), that exercises the plugin's main feature. Run it with `scripts/run-smoke.sh <mongoose version>`. A monthly workflow runs all smoke tests against the latest Mongoose release and, when available, against the prerelease of the next major, so a breaking change shows up before the exception expires.
+
 The exception does not apply to security-related plugins (encryption, authentication, access control), which must stay maintained, or to plugins replaced by a built-in Mongoose feature.
 
 A monthly check ([`scripts/check-freshness.mjs`](scripts/check-freshness.mjs)) reports plugins that no longer meet these criteria in an issue labelled `outdated`.
