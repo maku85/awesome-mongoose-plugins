@@ -1,0 +1,7 @@
+{
+  "mongoose-legacy-pluralize": {
+    "reason": "Small, finished compatibility shim with peer range `*`. Smoke-tested: Mongoose 9.13.2 uses it for collection names.",
+    "verifiedWithMongoose": 9,
+    "verifiedOn": "2026-12-07"
+  }
+}

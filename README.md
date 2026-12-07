@@ -27,7 +27,6 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 - [mongoose-autopopulate](https://github.com/mongoosejs/mongoose-autopopulate) - Official. Automatically populates `ref` fields without calling `.populate()`.
 - [mongoose-cast-aggregation](https://github.com/AbdelrahmanHafez/mongoose-cast-aggregation) - Casts `$match` stages in aggregation pipelines against the schema, like regular queries.
 - [mongoose-currency-convert](https://github.com/maku85/mongoose-currency-convert) - Adds automatic currency conversion capabilities to Mongoose models using real-time exchange rates.
-- [mongoose-findorcreate](https://github.com/drudge/mongoose-findorcreate) - Adds a `findOrCreate` helper method to Mongoose models, simplifying the pattern of finding a document or creating it if it does not exist.
 - [mongoose-geojson-schema](https://github.com/echoes-xyz/mongoose-geojson-schema) - GeoJSON schema types with validation for geospatial data.
 - [mongoose-lean-defaults](https://github.com/douglasgabr/mongoose-lean-defaults) - Adds schema default values to documents returned from `.lean()` queries.
 - [mongoose-lean-getters](https://github.com/mongoosejs/mongoose-lean-getters) - Official. Applies getters to `.lean()` query results.
@@ -61,7 +60,6 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 ## ✅ Validation & Security
 
 - [@casl/mongoose](https://github.com/stalniy/casl/tree/main/packages/casl-mongoose) - Fetches only the records a user is allowed to access, based on CASL authorization rules.
-- [mongoose-field-encryption](https://github.com/wheresvic/mongoose-field-encryption) - Provides field-level encryption for Mongoose schemas, enabling transparent encryption and decryption of sensitive data.
 - [mongoose-unique-validator](https://github.com/mongoose-unique-validator/mongoose-unique-validator) - Validates uniqueness of fields before saving.
 - [passport-local-mongoose](https://github.com/saintedlama/passport-local-mongoose) - Simplifies integration of Passport.js local authentication with Mongoose models, including password hashing and user management.
 
@@ -77,7 +75,6 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 ## 📄 Pagination
 
 - [mongoose-aggregate-paginate-v2](https://github.com/aravindnc/mongoose-aggregate-paginate-v2) - Pagination for aggregation queries.
-- [mongoose-paginate-ts](https://github.com/IGLU-Agency/mongoose-paginate-ts) - TypeScript-friendly pagination plugin for Mongoose models, offering flexible query and result pagination utilities.
 - [mongoose-paginate-v2](https://github.com/aravindnc/mongoose-paginate-v2) - Advanced pagination plugin for queries.
 - [@mongoosejs/cursor-pagination](https://github.com/mongoosejs/cursor-pagination) - Official. Keyset (cursor-based) pagination for Mongoose queries.
 - [@mongoosejs/pagination](https://github.com/mongoosejs/pagination) - Official. Offset and keyset pagination for Mongoose queries.
@@ -98,6 +95,7 @@ Some needs that used to require a plugin are now covered by Mongoose itself. Pre
 - [`optimisticConcurrency` schema option](https://mongoosejs.com/docs/guide.html#optimisticConcurrency) - Optimistic concurrency control for `save()`. Replaces mongoose-update-if-current.
 - [Populating across multiple levels](https://mongoosejs.com/docs/populate.html#deep-populate) - Populates nested references. Replaces mongoose-deep-populate.
 - [`BigInt` SchemaType](https://mongoosejs.com/docs/schematypes.html#bigint) - Stores 64-bit integers as BSON `long`, the same format as mongoose-long, so existing data needs no migration. Replaces mongoose-long.
+- [`findOneAndUpdate()` with `upsert`](https://mongoosejs.com/docs/tutorials/findoneandupdate.html#upsert) - Finds a document or creates it if it does not exist, in a single operation. Replaces mongoose-findorcreate.
 
 ---
 
