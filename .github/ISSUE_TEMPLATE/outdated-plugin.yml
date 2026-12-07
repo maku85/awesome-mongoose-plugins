@@ -1,0 +1,31 @@
+name: Report an outdated plugin
+description: A listed plugin is archived, deprecated, broken or no longer maintained.
+title: "Outdated: "
+labels: [outdated]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin
+      placeholder: mongoose-example
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Repository archived or deprecated
+        - Package removed from npm
+        - No release in the last 3 years
+        - Incompatible with current Mongoose versions
+        - Now built into Mongoose
+        - Repository moved (link is outdated)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Links to the evidence (npm page, archived notice, changelog...).
