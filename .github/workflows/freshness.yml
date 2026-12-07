@@ -1,0 +1,44 @@
+name: Freshness check
+
+on:
+  schedule:
+    - cron: "0 6 1 * *" # monthly
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Check plugins
+        id: check
+        run: |
+          export SEMVER_PATH="$(npm root -g)/npm/node_modules/semver"
+          node scripts/check-freshness.mjs --self-test
+          code=0; node scripts/check-freshness.mjs > report.md || code=$?
+          cat report.md
+          # 3 = problems found; any other non-zero code means the check itself failed
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          echo "failed=$([ "$code" -eq 3 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Open, update or close the report issue
+        run: |
+          title="Freshness check report"
+          issue=$(gh issue list --state open --label outdated --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.check.outputs.failed }}" = "true" ]; then
+            if [ -n "$issue" ]; then gh issue edit "$issue" --body-file report.md
+            else gh issue create --title "$title" --label outdated --body-file report.md; fi
+          elif [ -n "$issue" ]; then
+            gh issue close "$issue" --comment "All plugins pass the freshness check."
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
