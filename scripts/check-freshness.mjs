@@ -10,7 +10,14 @@ const semver = createRequire(import.meta.url)(
 );
 const MAX_AGE_YEARS = 3;
 
-export function findProblems({ npm, repo, mongooseMajor, now = new Date() }) {
+// stable: entry from scripts/stable.json; it waives the release-age rule only for the Mongoose major it was verified with.
+export function findProblems({
+  npm,
+  repo,
+  mongooseMajor,
+  stable,
+  now = new Date(),
+}) {
   const problems = [];
   if (!npm) return ["Package not found on npm"];
   const latest = npm["dist-tags"]?.latest;
@@ -20,9 +27,12 @@ export function findProblems({ npm, repo, mongooseMajor, now = new Date() }) {
   const released = new Date(npm.time?.[latest]);
   const cutoff = new Date(now);
   cutoff.setFullYear(cutoff.getFullYear() - MAX_AGE_YEARS);
-  if (released < cutoff)
+  if (released < cutoff && stable?.verifiedWithMongoose !== mongooseMajor)
     problems.push(
-      `Last npm release ${latest} is from ${npm.time[latest].slice(0, 10)}`,
+      `Last npm release ${latest} is from ${npm.time[latest].slice(0, 10)}` +
+        (stable
+          ? ` (stable exception verified with Mongoose ${stable.verifiedWithMongoose} has expired: re-verify with Mongoose ${mongooseMajor})`
+          : ""),
     );
   const range =
     version.peerDependencies?.mongoose ?? version.dependencies?.mongoose;
@@ -106,6 +116,37 @@ if (process.argv.includes("--self-test")) {
     findProblems({ npm: undefined, repo: {}, mongooseMajor: 9, now }),
     ["Package not found on npm"],
   );
+  const old = npm("2022-01-01", "*");
+  assert.deepEqual(
+    findProblems({
+      npm: old,
+      repo: {},
+      mongooseMajor: 9,
+      stable: { verifiedWithMongoose: 9 },
+      now,
+    }),
+    [],
+  );
+  assert.match(
+    findProblems({
+      npm: old,
+      repo: {},
+      mongooseMajor: 10,
+      stable: { verifiedWithMongoose: 9 },
+      now,
+    })[0],
+    /has expired: re-verify with Mongoose 10/,
+  );
+  assert.deepEqual(
+    findProblems({
+      npm: old,
+      repo: { archived: true },
+      mongooseMajor: 9,
+      stable: { verifiedWithMongoose: 9 },
+      now,
+    }),
+    ["GitHub repository is archived"],
+  );
   console.log("self-test passed");
   process.exit(0);
 }
@@ -123,6 +164,10 @@ const entries = [
 const docLinks = [
   ...readme.matchAll(/\]\((https:\/\/mongoosejs\.com\/[^)]+)\)/g),
 ].map((m) => m[1]);
+
+const stableList = JSON.parse(
+  fs.readFileSync(new URL("./stable.json", import.meta.url), "utf8"),
+);
 
 const ghHeaders = { accept: "application/vnd.github+json" };
 if (process.env.GITHUB_TOKEN)
@@ -148,6 +193,7 @@ for (const { name, repo } of entries) {
     npm: npm ?? undefined,
     repo: repoInfo,
     mongooseMajor,
+    stable: stableList[name],
   });
   if (problems.length)
     report.push(`- **${name}** (${repo}): ${problems.join("; ")}`);

@@ -14,6 +14,14 @@ A plugin can be listed if it:
 
 A plugin that no longer meets these criteria will be removed.
 
+### Stable plugins
+
+Some plugins are finished: they do one small thing and need no new releases. Such a plugin can be kept without a release in the last 3 years if a maintainer of this list has verified that it works with the current Mongoose major version. The exception is recorded in [`scripts/stable.json`](scripts/stable.json) together with the Mongoose major it was verified with. It expires when a new Mongoose major is released, and the plugin must then be verified again or removed.
+
+The exception does not apply to security-related plugins (encryption, authentication, access control), which must stay maintained, or to plugins replaced by a built-in Mongoose feature.
+
+A monthly check ([`scripts/check-freshness.mjs`](scripts/check-freshness.mjs)) reports plugins that no longer meet these criteria in an issue labelled `outdated`.
+
 ## How to add a plugin
 
 1. Pick the section that fits best. If none fits, explain why in the pull request.
