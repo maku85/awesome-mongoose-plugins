@@ -10,7 +10,7 @@ A plugin can be listed if it:
 - Has had an npm release in the last 3 years.
 - Supports a currently maintained Mongoose major version (8.x or later). It must not pin an older Mongoose version in `dependencies` or `peerDependencies`.
 - Is not archived or marked as deprecated.
-- Does something Mongoose does not already do natively (for example, `timestamps: true` makes timestamp plugins unnecessary).
+- Does something Mongoose does not already do natively. See [Built-in Alternatives](README.md#-built-in-alternatives) for known cases.
 
 A plugin that no longer meets these criteria will be removed.
 

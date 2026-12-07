@@ -15,6 +15,7 @@ Plugins are listed alphabetically. (official) marks plugins maintained by the [M
 - [⚡ Caching & Performance](#-caching--performance)
 - [📄 Pagination](#-pagination)
 - [📜 Audit & History](#-audit--history)
+- [🧱 Built-in Alternatives](#-built-in-alternatives)
 - [🧩 Miscellaneous](#-miscellaneous)
 
 ---
@@ -31,7 +32,6 @@ Plugins are listed alphabetically. (official) marks plugins maintained by the [M
 | [mongoose-lean-id](https://github.com/mongoosejs/mongoose-lean-id) (official)                     | ![stars](https://img.shields.io/github/stars/mongoosejs/mongoose-lean-id?style=flat&label=%20)           | ![downloads](https://img.shields.io/npm/dm/mongoose-lean-id?style=flat&label=%20)           | ![last-commit](https://img.shields.io/github/last-commit/mongoosejs/mongoose-lean-id?style=flat&label=%20)           | Attaches the `id` virtual to documents returned from `.lean()` queries.                                                                    |
 | [mongoose-lean-virtuals](https://github.com/mongoosejs/mongoose-lean-virtuals) (official)         | ![stars](https://img.shields.io/github/stars/mongoosejs/mongoose-lean-virtuals?style=flat&label=%20)     | ![downloads](https://img.shields.io/npm/dm/mongoose-lean-virtuals?style=flat&label=%20)     | ![last-commit](https://img.shields.io/github/last-commit/mongoosejs/mongoose-lean-virtuals?style=flat&label=%20)     | Adds support for virtuals in `.lean()` queries.                                                                                            |
 | [mongoose-legacy-pluralize](https://github.com/vkarpov15/mongoose-legacy-pluralize)               | ![stars](https://img.shields.io/github/stars/vkarpov15/mongoose-legacy-pluralize?style=flat&label=%20)   | ![downloads](https://img.shields.io/npm/dm/mongoose-legacy-pluralize?style=flat&label=%20)  | ![last-commit](https://img.shields.io/github/last-commit/vkarpov15/mongoose-legacy-pluralize?style=flat&label=%20)   | Restores Mongoose’s legacy pluralization logic for collection names, useful for backward compatibility with older codebases.               |
-| [mongoose-long](https://github.com/mongoosejs/mongoose-long) (official)                           | ![stars](https://img.shields.io/github/stars/mongoosejs/mongoose-long?style=flat&label=%20)              | ![downloads](https://img.shields.io/npm/dm/mongoose-long?style=flat&label=%20)              | ![last-commit](https://img.shields.io/github/last-commit/mongoosejs/mongoose-long?style=flat&label=%20)              | Adds support for 64-bit integers (`Long`) in Mongoose schemas, enabling storage of large numeric values.                                   |
 | [mongoose-update-versioning](https://github.com/mongoosejs/mongoose-update-versioning) (official) | ![stars](https://img.shields.io/github/stars/mongoosejs/mongoose-update-versioning?style=flat&label=%20) | ![downloads](https://img.shields.io/npm/dm/mongoose-update-versioning?style=flat&label=%20) | ![last-commit](https://img.shields.io/github/last-commit/mongoosejs/mongoose-update-versioning?style=flat&label=%20) | Applies Mongoose document versioning (`__v`) to update operations such as `updateOne()` and `findOneAndUpdate()`.                          |
 
 ---
@@ -80,6 +80,19 @@ Plugins are listed alphabetically. (official) marks plugins maintained by the [M
 | Plugin                                                                  | Stars                                                                                              | Downloads                                                                          | Last commit                                                                                                    | Description                                                                                         |
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | [ts-patch-mongoose](https://github.com/ilovepixelart/ts-patch-mongoose) | ![stars](https://img.shields.io/github/stars/ilovepixelart/ts-patch-mongoose?style=flat&label=%20) | ![downloads](https://img.shields.io/npm/dm/ts-patch-mongoose?style=flat&label=%20) | ![last-commit](https://img.shields.io/github/last-commit/ilovepixelart/ts-patch-mongoose?style=flat&label=%20) | Track changes of mongoose models and save them as patch history (audit log) in separate collection. |
+
+---
+
+## 🧱 Built-in Alternatives
+
+Some needs that used to require a plugin are now covered by Mongoose itself. Prefer the built-in option.
+
+| Need                               | Built-in option                                                                                                                                           | Replaces                   |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `createdAt` / `updatedAt` fields   | [`timestamps` schema option](https://mongoosejs.com/docs/guide.html#timestamps)                                                                           | mongoose-timestamp         |
+| Optimistic concurrency on `save()` | [`optimisticConcurrency` schema option](https://mongoosejs.com/docs/guide.html#optimisticConcurrency)                                                     | mongoose-update-if-current |
+| Populating nested references       | [Populating across multiple levels](https://mongoosejs.com/docs/populate.html#deep-populate)                                                              | mongoose-deep-populate     |
+| 64-bit integers                    | [`BigInt` SchemaType](https://mongoosejs.com/docs/schematypes.html#bigint), stored as BSON `long` like mongoose-long, so existing data needs no migration | mongoose-long              |
 
 ---
 
