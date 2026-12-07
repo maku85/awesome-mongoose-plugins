@@ -17,17 +17,15 @@ A plugin that no longer meets these criteria will be removed.
 ## How to add a plugin
 
 1. Pick the section that fits best. If none fits, explain why in the pull request.
-2. Add one row to the section's table. Copy the format of an existing row and replace the GitHub `owner/repo` and the npm package name in the link and in every badge.
-3. Keep each table in alphabetical order by npm package name, ignoring a leading `@`.
-4. Write a short description that starts with a capital letter and ends with a period. Do not use promotional wording.
-5. Add `(official)` after the link only if the repository belongs to the [mongoosejs](https://github.com/mongoosejs) GitHub organization.
-6. Format and check the list before opening the pull request. Prettier aligns the tables for you, so you do not have to pad them by hand:
+2. Add one line in this format, using the npm package name as the link text:
 
-   ```sh
-   npx prettier --write README.md
-   npx awesome-lint
+   ```md
+   - [mongoose-example](https://github.com/owner/mongoose-example) - Short description.
    ```
 
-   The same lint check runs automatically on every pull request.
+3. Keep each section in alphabetical order by npm package name, ignoring a leading `@`.
+4. Write a short description that starts with a capital letter and ends with a period. Do not use promotional wording.
+5. Start the description with `Official.` only if the repository belongs to the [mongoosejs](https://github.com/mongoosejs) GitHub organization.
+6. Optionally run `npx awesome-lint` before opening the pull request. The same check runs automatically on every pull request.
 
 One plugin per pull request, please.
