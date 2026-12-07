@@ -1,6 +1,8 @@
 # Awesome Mongoose Plugins [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of plugins for [Mongoose](https://mongoosejs.com/) 🐒 to make your life with MongoDB easier.
+<p align="center"><img src="media/logo.svg" width="160" alt="Mongoose Plugins logo"></p>
+
+> [Mongoose](https://mongoosejs.com/) is an object modeling library for MongoDB and Node.js. Plugins extend its schemas with reusable behavior.
 
 Plugins are listed alphabetically. Descriptions starting with _Official._ mark plugins maintained by the [Mongoose team](https://github.com/mongoosejs).
 
