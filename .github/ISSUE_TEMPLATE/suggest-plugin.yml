@@ -1,0 +1,44 @@
+name: Suggest a plugin
+description: Propose a Mongoose plugin for the list.
+title: "Suggest: "
+labels: [suggestion]
+body:
+  - type: input
+    id: npm
+    attributes:
+      label: npm package
+      placeholder: mongoose-example
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/mongoose-example
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Suggested section
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do?
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Inclusion criteria
+      description: See CONTRIBUTING.md.
+      options:
+        - label: It has had an npm release in the last 3 years.
+          required: true
+        - label: It supports Mongoose 8 or later.
+          required: true
+        - label: It is not archived or deprecated.
+          required: true
+        - label: Mongoose does not already provide this natively.
+          required: true
