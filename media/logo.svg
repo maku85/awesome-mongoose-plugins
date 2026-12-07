@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 -9 200 200" width="200" height="200" role="img" aria-label="Mongoose Plugins logo">
+  <title>Mongoose Plugins</title>
+  <!-- Puzzle piece = plugin; braces = MongoDB document -->
+  <path d="M40 40 H82 a18 18 0 1 1 36 0 H160 V82 a18 18 0 1 1 0 36 V160 H40 Z"
+        fill="#a3262a" stroke="#a3262a" stroke-width="16" stroke-linejoin="round"/>
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 70 q-10 0 -10 10 v8 q0 12 -10 12 q10 0 10 12 v8 q0 10 10 10"/>
+    <path d="M112 70 q10 0 10 10 v8 q0 12 10 12 q-10 0 -10 12 v8 q0 10 -10 10"/>
+  </g>
+</svg>
