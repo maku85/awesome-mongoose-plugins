@@ -9,6 +9,19 @@ const semver = createRequire(import.meta.url)(
   process.env.SEMVER_PATH || "semver",
 );
 const MAX_AGE_YEARS = 3;
+const GRACE_MONTHS = 3;
+
+// Plugins must support the latest Mongoose major; for GRACE_MONTHS after a new
+// major ships, supporting the previous one is still accepted.
+export function requiredMajor({
+  latestMajor,
+  majorReleasedAt,
+  now = new Date(),
+}) {
+  const graceEnd = new Date(majorReleasedAt);
+  graceEnd.setMonth(graceEnd.getMonth() + GRACE_MONTHS);
+  return now < graceEnd ? latestMajor - 1 : latestMajor;
+}
 
 // stable: entry from scripts/stable.json; it waives the release-age rule only for the Mongoose major it was verified with.
 export function findProblems({
@@ -147,6 +160,23 @@ if (process.argv.includes("--self-test")) {
     }),
     ["GitHub repository is archived"],
   );
+  const majorReleasedAt = "2025-11-21";
+  assert.equal(
+    requiredMajor({
+      latestMajor: 9,
+      majorReleasedAt,
+      now: new Date("2025-12-15"),
+    }),
+    8,
+  );
+  assert.equal(
+    requiredMajor({
+      latestMajor: 9,
+      majorReleasedAt,
+      now: new Date("2026-03-01"),
+    }),
+    9,
+  );
   console.log("self-test passed");
   process.exit(0);
 }
@@ -180,9 +210,12 @@ async function getJson(url, headers) {
   return res.json();
 }
 
-const mongooseMajor = semver.major(
-  (await getJson("https://registry.npmjs.org/mongoose/latest")).version,
-);
+const mongoosePkg = await getJson("https://registry.npmjs.org/mongoose");
+const latestMajor = semver.major(mongoosePkg["dist-tags"].latest);
+const mongooseMajor = requiredMajor({
+  latestMajor,
+  majorReleasedAt: mongoosePkg.time[`${latestMajor}.0.0`],
+});
 const report = [];
 for (const { name, repo } of entries) {
   const [npm, repoInfo] = await Promise.all([
