@@ -33,6 +33,7 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 - [mongoose-lean-id](https://github.com/mongoosejs/mongoose-lean-id) - Official. Attaches the `id` virtual to documents returned from `.lean()` queries.
 - [mongoose-lean-virtuals](https://github.com/mongoosejs/mongoose-lean-virtuals) - Official. Adds support for virtuals in `.lean()` queries.
 - [mongoose-legacy-pluralize](https://github.com/vkarpov15/mongoose-legacy-pluralize) - Restores Mongoose’s legacy pluralization logic for collection names, useful for backward compatibility with older codebases.
+- [mongoose-mpath](https://github.com/maku85/mongoose-mpath) - Stores tree hierarchies with the materialized path pattern, with queries for ancestors and descendants, nested tree output and subtree moves.
 - [mongoose-update-versioning](https://github.com/mongoosejs/mongoose-update-versioning) - Official. Applies Mongoose document versioning (`__v`) to update operations such as `updateOne()` and `findOneAndUpdate()`.
 
 ---
