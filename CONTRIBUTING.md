@@ -8,7 +8,7 @@ A plugin can be listed if it:
 
 - Is published on npm and installable.
 - Has had an npm release in the last 3 years.
-- Supports a currently maintained Mongoose major version (8.x or later). It must not pin an older Mongoose version in `dependencies` or `peerDependencies`.
+- Works with the latest Mongoose major version. For 3 months after a new major is released, supporting the previous major is still accepted. It must not pin an older Mongoose version in `dependencies` or `peerDependencies`. Note that Mongoose 9 no longer passes `next()` to pre middleware: plugins with `function (next)` hooks break even when their declared range allows Mongoose 9.
 - Is not archived or marked as deprecated.
 - Does something Mongoose does not already do natively. See [Built-in Alternatives](README.md#-built-in-alternatives) for known cases.
 

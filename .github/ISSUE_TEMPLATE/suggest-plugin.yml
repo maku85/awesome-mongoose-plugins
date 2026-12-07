@@ -36,7 +36,7 @@ body:
       options:
         - label: It has had an npm release in the last 3 years.
           required: true
-        - label: It supports Mongoose 8 or later.
+        - label: It works with the latest Mongoose major version.
           required: true
         - label: It is not archived or deprecated.
           required: true

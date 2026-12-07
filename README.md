@@ -102,7 +102,6 @@ Some needs that used to require a plugin are now covered by Mongoose itself. Pre
 ## 🧩 Miscellaneous
 
 - [mongoose-delete](https://github.com/dsanel/mongoose-delete) - Soft delete with restore and query helpers.
-- [mongoose-sequence](https://github.com/ramiel/mongoose-sequence) - Auto-increment fields.
 - [@typegoose/auto-increment](https://github.com/typegoose/auto-increment) - Auto-increments numeric fields, either per document or through a counter collection.
 
 ---
