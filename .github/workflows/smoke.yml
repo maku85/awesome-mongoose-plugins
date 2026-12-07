@@ -1,0 +1,45 @@
+name: Smoke tests
+
+on:
+  schedule:
+    - cron: "0 6 1 * *" # monthly
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/smoke/**"
+      - "scripts/run-smoke.sh"
+      - "scripts/stable.json"
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.pick.outputs.matrix }}
+    steps:
+      - id: pick
+        # Test the next major's prerelease only when it is newer than latest.
+        run: |
+          latest=$(npm view mongoose@latest version)
+          next=$(npm view mongoose@next version)
+          if [ "${next%%.*}" -gt "${latest%%.*}" ]; then
+            echo "matrix=[\"$latest\",\"$next\"]" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrix=[\"$latest\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  smoke:
+    needs: versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mongoose: ${{ fromJSON(needs.versions.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: scripts/run-smoke.sh "${{ matrix.mongoose }}"
