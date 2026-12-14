@@ -41,6 +41,7 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 ## 🧰 Developer Tools
 
 - [mockingoose](https://github.com/alonronin/mockingoose) - Mocks Mongoose models in Jest and Vitest tests without a database.
+- [mongoose-execution-time](https://github.com/sabljakovich/mongoose-execution-time) - Logs the execution time of queries and aggregations, with a custom logger if needed.
 - [@mongoosejs/studio](https://github.com/mongoosejs/studio) - Official. Mongoose-native MongoDB UI with schema-aware autocomplete, AI-assisted queries and dashboards built on your models.
 - [@opentelemetry/instrumentation-mongoose](https://github.com/open-telemetry/opentelemetry-js-contrib/tree/main/packages/instrumentation-mongoose) - OpenTelemetry automatic instrumentation that traces Mongoose operations.
 - [ts-migrate-mongoose](https://github.com/ilovepixelart/ts-migrate-mongoose) - Migration framework for Mongoose, written in TypeScript, with a CLI.

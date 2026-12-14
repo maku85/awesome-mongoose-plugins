@@ -1,4 +1,9 @@
 {
+  "mongoose-execution-time": {
+    "reason": "Small, finished query timing logger with no dependencies. Smoke-tested on Mongoose 9.",
+    "verifiedWithMongoose": 9,
+    "verifiedOn": "2026-12-14"
+  },
   "mongoose-legacy-pluralize": {
     "reason": "Small, finished compatibility shim with peer range `*`. Smoke-tested: Mongoose 9.13.2 uses it for collection names.",
     "verifiedWithMongoose": 9,
