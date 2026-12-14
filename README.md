@@ -55,6 +55,7 @@ Plugins are listed alphabetically. Descriptions starting with _Official._ mark p
 - [mongoose-schema-jsonschema](https://github.com/Cardellini-Labs/mongoose-schema-jsonschema) - Builds JSON Schema from Mongoose schemas, models and queries.
 - [mongoose-to-swagger](https://github.com/blugavere/mongoose-to-swagger) - Converts Mongoose schemas and models into OpenAPI / Swagger schema objects.
 - [mongoose-tsgen](https://github.com/francescov1/mongoose-tsgen) - Generates TypeScript interfaces from Mongoose schemas.
+- [@nullix/zod-mongoose](https://github.com/Harm-Nullix/zod-mongoose) - Converts Zod schemas into Mongoose schemas, keeping validation rules.
 - [@typegoose/typegoose](https://github.com/typegoose/typegoose) - Defines Mongoose models with TypeScript classes and decorators.
 
 ---
