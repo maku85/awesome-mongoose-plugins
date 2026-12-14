@@ -96,7 +96,7 @@ Some needs that used to require a plugin are now covered by Mongoose itself. Pre
 - [Populating across multiple levels](https://mongoosejs.com/docs/populate.html#deep-populate) - Populates nested references. Replaces mongoose-deep-populate.
 - [`BigInt` SchemaType](https://mongoosejs.com/docs/schematypes.html#bigint) - Stores 64-bit integers as BSON `long`, the same format as mongoose-long, so existing data needs no migration. Replaces mongoose-long.
 - [`findOneAndUpdate()` with `upsert`](https://mongoosejs.com/docs/tutorials/findoneandupdate.html#upsert) - Finds a document or creates it if it does not exist, in a single operation. Replaces mongoose-findorcreate.
-- [`Int32` SchemaType](https://mongoosejs.com/docs/schematypes.html#int32) - Stores 32-bit integers as BSON `int`, the same format as mongoose-int32. Replaces mongoose-int32.
+- [`Int32` SchemaType](https://mongoosejs.com/docs/schematypes.html#int32) - Stores 32-bit integers as BSON `int`, the same format as mongoose-int32, but rejects non-integers instead of rounding them. Replaces mongoose-int32.
 - [`Double` SchemaType](https://mongoosejs.com/docs/schematypes.html#double) - Stores numbers as BSON `double`. Replaces @mongoosejs/double.
 - [`immutable` schema type option](https://mongoosejs.com/docs/api/schematype.html#SchemaType.prototype.immutable%28%29) - Prevents a field from changing after the document is created. Replaces mongoose-immutable-plugin.
 
